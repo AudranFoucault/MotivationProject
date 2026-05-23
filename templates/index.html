@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        
+    </title>
+
+    <style>
+        .box {
+            width: 300px;
+            height: 400px;
+            border: 2px blue solid;
+            margin-left : auto;
+            margin-right : auto;
+        }
+        body {
+            text-align: center;
+        }
+
+        h1 {
+            color: rgb(15, 15, 246);
+        }
+        h2 {
+            color: rgb(13, 13, 143);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>What's on your mind today ?</h1>
+    <h2>Let Buoyd know what's going on</h2>
+
+
+<input type="text" placeholder = "What's up ?" id="input">
+<br><br />
+<button type="button" id ="button" >MOTIVATION </button>
+   
+
+    <div class="box" id ="box"></div>
+
+    <script>
+        const box = document.getElementById("box")
+        const button = document.getElementById("button")
+        const input=  document.getElementById("input")
+
+        button.addEventListener("click", async() => {
+            const response = await fetch("http://127.0.0.1:5000/motivate", {
+                method: "POST",
+                headers: {
+                    "Content-Type" :"application/json",
+                    },
+                body: JSON.stringify({ message: input.value})
+            })
+            const text = await response.json()
+            box.innerHTML = text
+        });
+    </script>
+</body>
+
+</html>
